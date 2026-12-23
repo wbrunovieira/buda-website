@@ -96,6 +96,28 @@ body {
   letter-spacing: -0.02em;
 }
 
+@utility chapter {
+  font-size: clamp(1.75rem, 4.6vw, 6rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Blue gym mat with a seam every half screen; it runs past both ends. */
+@utility tatame {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -60vw;
+    background:
+      linear-gradient(90deg, rgb(4 20 66 / 0.55) 0 2px, rgb(255 255 255 / 0.16) 2px 4px, transparent 4px) 10vw 0 / 50vw 100%,
+      linear-gradient(rgb(4 20 66 / 0.55) 0 2px, rgb(255 255 255 / 0.16) 2px 4px, transparent 4px) 0 0 / 100% 50%,
+      url("/brand/tatame.webp") 0 0 / 128px;
+  }
+}
+
 @utility statement {
   font-size: min(12.2vw, 7rem, 10.5svh);
   font-stretch: 112%;
