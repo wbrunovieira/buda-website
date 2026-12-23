@@ -1,9 +1,15 @@
-import { Hero } from "@/components/hero";
+import { Opening } from "@/components/opening/opening";
+import { SiteHeader } from "@/components/site-header";
+import { SmoothScroll } from "@/components/smooth-scroll";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
-      <Hero />
-    </main>
+    <>
+      <SmoothScroll />
+      <SiteHeader />
+      <main>
+        <Opening />
+      </main>
+    </>
   );
 }

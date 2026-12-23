@@ -1,26 +1,114 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant wide (@media (min-aspect-ratio: 6/5));
+
+/* Phones held sideways. */
+@custom-variant short (@media (min-aspect-ratio: 6/5) and (max-height: 500px));
+
+/* Small phones held upright. */
+@custom-variant tiny (@media (max-aspect-ratio: 119/100) and (max-height: 660px));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-red: #c4161c;
+  --color-kimono: #eeece6;
+  --color-ink: #0a0a0c;
+  --font-sans: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --logo: 6.5rem;
+  --cta: 10rem;
+  --gutter: 1.25rem;
+
+  @media (min-width: 30rem) {
+    --cta: 16.5rem;
+  }
+  @media (min-aspect-ratio: 6/5) {
+    --logo: clamp(7.5rem, 11vw, 13rem);
+    --cta: 18rem;
+    --gutter: clamp(1.5rem, 2.8vw, 3.5rem);
+  }
+  @media (min-aspect-ratio: 6/5) and (max-height: 500px) {
+    --logo: 4.75rem;
+    --cta: 10rem;
+    --gutter: 1.25rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--color-red);
+  color: var(--color-ink);
+  font-family: var(--font-archivo), sans-serif;
+}
+
+@utility display {
+  font-size: min(26vw, 62svh);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.76;
+  letter-spacing: -0.03em;
+
+  /* Letters cut from kimono cloth. */
+  & > span {
+    margin: -0.12em;
+    padding: 0.12em;
+    background: url("/brand/gi-weave.webp") 0 0 / max(13rem, 17vw);
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media not (min-aspect-ratio: 6/5) {
+    font-size: min(56vw, 38svh);
+  }
+}
+
+/* Same box the WebGL scene gives the fighters (see STACKED in state.ts). */
+@utility figure-box {
+  --area: calc(80svh - 176px);
+  position: absolute;
+  left: 50%;
+  top: calc(20svh + var(--area) / 2);
+  height: min(var(--area), 96vw * 845 / 736);
+  width: auto;
+  max-width: none;
+  translate: -50% -50%;
+
+  @media (min-aspect-ratio: 6/5) {
+    top: min(56.66svh, 35.73svh + 12.92vw);
+    height: min(82.5svh, 50.9vw);
+  }
+}
+
+@utility headline {
+  font-size: clamp(1.5rem, 3.1vw, 4rem);
+  font-stretch: 115%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+@utility subhead {
+  font-size: clamp(1.125rem, 1.7vw, 2rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility statement {
+  font-size: min(12.2vw, 7rem, 10.5svh);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+
+  @media (min-aspect-ratio: 6/5) {
+    font-size: min(9.4vw, 18svh);
+  }
+  @media (min-aspect-ratio: 6/5) and (max-height: 500px) {
+    font-size: min(6.6vw, 15svh);
+    white-space: nowrap;
+  }
 }
