@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mestre Buda | Jiu-jitsu em Petrópolis</title>
+<meta name="description" content="O site do mestre Buda, faixa preta 6º grau de jiu-jitsu em Petrópolis, está em construção. Enquanto isso, fale no WhatsApp ou siga o Instagram.">
+<link rel="canonical" href="https://budajiujitsu.com.br/">
+<meta name="theme-color" content="#c4161c">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://budajiujitsu.com.br/">
+<meta property="og:title" content="Mestre Buda | Jiu-jitsu em Petrópolis">
+<meta property="og:description" content="Site em construção. Enquanto isso, fale com o mestre Buda no WhatsApp.">
+<meta property="og:site_name" content="Team Buda Jiu-Jitsu">
+<meta property="og:image" content="https://budajiujitsu.com.br/opengraph-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BUDA em letras de kimono, com a faixa preta amarrada">
+<meta property="og:image" content="https://budajiujitsu.com.br/og-whatsapp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Logo da Team Buda Jiu-Jitsu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--gutter:1.25rem;--logo:6rem;--name:min(48vw,26svh);--belt:max(100vw,min(200vw,110svh));--ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:clip;background:#c4161c;color:#fff;font-family:Archivo,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);padding:var(--gutter)}
+header{position:relative;z-index:1}
+.logo{width:var(--logo);height:var(--logo);display:block}
+.tie{position:relative;align-self:center;margin:1rem calc(var(--gutter)*-1);-webkit-user-select:none;user-select:none}
+.name{display:grid;grid-template-columns:auto auto;justify-content:center;font-size:var(--name);font-stretch:125%;font-weight:900;line-height:.76;letter-spacing:-.03em}
+.name span{margin:-.1em -.12em -.12em;padding:.12em;background:url(gi-weave.webp) 0 0/max(13rem,17vw);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.belt{display:block;position:relative;left:50%;width:var(--belt);margin:calc(var(--belt)*-.055) 0 0 calc(var(--belt)/-2);overflow:visible;pointer-events:none}
+canvas{position:absolute;left:0;width:100%;pointer-events:none}
+.grip{position:absolute;inset-inline:0;touch-action:none;cursor:grab}
+.pulling,.pulling .grip{cursor:grabbing}
+.hint{position:absolute;left:var(--gutter);margin:0;font-size:1rem;font-weight:700;line-height:1.15;pointer-events:none;transition:opacity .5s}
+.pulled .hint{opacity:0}
+html:not(.js) :is(.hint,canvas,.grip){display:none}
+.js .belt{visibility:hidden}
+.js:not(.ready) .name{visibility:hidden}
+.js .hint{animation:show .6s 3s backwards}
+@keyframes show{from{opacity:0}}
+.foot{display:grid;gap:1.5rem;position:relative}
+h1{font-size:clamp(1.6rem,7.4vw,3rem);font-stretch:115%;font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.foot p{margin-top:.8rem;max-width:36em;font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
+nav{display:grid;gap:.75rem;font-size:1rem}
+a{display:flex;align-items:center;justify-content:center;gap:.6em;height:3.4em;padding:0 1.6em;border-radius:99rem;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap;transition:background-color .4s var(--ease),color .4s var(--ease)}
+a svg{width:1.6em;height:1.6em;flex:none}
+.wa{background:#25d366;color:#04210f}
+.ig{border:2px solid #fff}
+a:focus-visible{outline:3px solid #0a0a0c;outline-offset:3px}
+@media(hover:hover){.wa:hover{background:#3be07a}.ig:hover{background:#fff;color:#c4161c}}
+@media(min-width:30rem){nav{display:flex}}
+@media(max-aspect-ratio:119/100) and (max-height:740px){:root{--logo:4.5rem;--name:min(48vw,19svh);--belt:140vw}.tie{margin-block:0}.foot{gap:1.1rem}.foot p{font-size:1rem;margin-top:.6rem}.hint{display:none}nav{gap:.6rem}a{height:3.1em}}
+@media(min-aspect-ratio:6/5){
+:root{--gutter:clamp(1.5rem,2.8vw,3.5rem);--logo:clamp(5rem,min(9vw,14svh),10rem);--name:min(24.5vw,39svh);--belt:100vw}
+.tie{margin-block:0}
+.name{display:flex}
+.hint{left:auto;right:var(--gutter);font-size:clamp(1rem,1.05vw,1.4rem)}
+.foot{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:3rem}
+h1{font-size:clamp(1.75rem,min(3.1vw,5.4svh),4rem)}
+.foot p{font-size:clamp(1.0625rem,min(1.25vw,2.2svh),1.6rem)}
+nav{font-size:clamp(1rem,1.05vw,1.4rem)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:500px){
+:root{--gutter:1.25rem;--logo:4rem;--name:34svh;--belt:100vw}
+header{position:absolute}
+.tie{align-self:start}
+.foot{gap:1.5rem}h1{font-size:clamp(1.1rem,2.7vw,1.5rem)}.foot p{margin-top:.35rem;font-size:.875rem;line-height:1.35}
+nav{display:grid;gap:.5rem;font-size:.9375rem}a{height:2.75rem}
+}
+</style>
+<noscript><style>.js .belt,.js:not(.ready) .name{visibility:visible!important}.js .hint{display:none}</style></noscript>
+<script src="faixa.js" defer></script>
+</head>
+<body>
+<header><img class="logo" src="team-buda.svg" alt="Team Buda Jiu-Jitsu" width="208" height="208"></header>
+<div class="tie" aria-hidden="true">
+<div class="name"><span>B</span><span>U</span><span>D</span><span>A</span></div>
+<svg class="belt" viewBox="-600 -60 1200 190">
+<image href="faixa-reta.webp" x="-640" y="-45" width="640" height="110"/>
+<image href="faixa-reta.webp" x="0" y="-45" width="640" height="110"/>
+<image href="rodape-ponta-e.webp" x="-150" y="-90" width="360" height="260"/>
+<image href="rodape-ponta-d.webp" x="-150" y="-90" width="360" height="260"/>
+<image href="no-faixa.webp" x="-150" y="-90" width="340" height="340"/>
+</svg>
+<canvas></canvas>
+<div class="grip"></div>
+<p class="hint">Puxe<br>a faixa</p>
+</div>
+<main class="foot">
+<div>
+<h1>O site do mestre Buda está em construção.</h1>
+<p>Jiu-jitsu em Petrópolis com o mestre Buda, faixa preta 6º grau. Enquanto o site não fica pronto, fale com ele no WhatsApp.</p>
+</div>
+<nav aria-label="Contato">
+<a class="wa" href="https://wa.me/5524988210488?text=Oi%2C%20Buda!%20Vim%20pelo%20site%20e%20quero%20treinar."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chamar no WhatsApp</a>
+<a class="ig" href="https://www.instagram.com/teambudajj_oficial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Ver o Instagram</a>
+</nav>
+</main>
+</body>
+</html>

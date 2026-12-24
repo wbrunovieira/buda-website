@@ -1,0 +1,11 @@
+{
+  // Holding page for budajiujitsu.com.br until the full site goes live.
+  "name": "buda-em-breve",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "budajiujitsu.com.br", "custom_domain": true },
+    { "pattern": "www.budajiujitsu.com.br", "custom_domain": true }
+  ]
+}
