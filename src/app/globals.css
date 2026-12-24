@@ -118,6 +118,80 @@ body {
   }
 }
 
+@utility kimono-cloth {
+  background: var(--color-kimono) url("/brand/gi-weave.webp") 0 0 / 12rem;
+}
+
+/* 2500 x 2000 m of gi front, centred on the gym wherever the layout puts it. */
+@utility gi-frame {
+  position: absolute;
+  top: 35svh;
+  left: 46%;
+  width: max(147vmax, 1800px);
+  aspect-ratio: 5 / 4;
+  translate: -50% -50%;
+
+  @media (max-aspect-ratio: 119/100) and (max-height: 660px) {
+    top: 30svh;
+    left: 38%;
+    width: 1450px;
+  }
+  @media (min-aspect-ratio: 6/5) {
+    top: 47svh;
+    left: 66%;
+  }
+  @media (min-aspect-ratio: 6/5) and (max-height: 500px) {
+    top: 44svh;
+    width: 1500px;
+  }
+}
+
+/* Calms seams and folds behind text where it sits over the lapel. */
+@utility cloth-veil {
+  background: linear-gradient(to top, rgb(238 236 230 / 0.78) 70%, transparent);
+
+  @media (min-aspect-ratio: 6/5) {
+    background: none;
+  }
+}
+
+@utility embroidery {
+  mask-image: linear-gradient(to top, transparent min(19rem, 46%), #000 min(25rem, 58%));
+
+  @media (min-aspect-ratio: 6/5) {
+    mask-image: radial-gradient(52vw 58svh at 0 100%, transparent 72%, #000);
+  }
+}
+
+@utility belt-label {
+  font-size: 25px;
+  font-stretch: 108%;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 0.75);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* Map lettering, in map units (about 0.7 to 1px each). */
+@utility road-label {
+  font-size: 23px;
+  font-stretch: 105%;
+  font-weight: 700;
+}
+
+@utility gym-label {
+  font-size: 34px;
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  paint-order: stroke;
+  stroke: var(--color-kimono);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+}
+
 @utility statement {
   font-size: min(12.2vw, 7rem, 10.5svh);
   font-stretch: 112%;

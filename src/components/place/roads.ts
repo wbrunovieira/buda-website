@@ -1,0 +1,10 @@
+// Metres from the gym, traced from OpenStreetMap (ODbL). North is up.
+/** Avenida General Rondon, from the Quitandinha side to the gym. */
+export const FROM_QUITANDINHA =
+  "M-1200 -183C-1139 -231 -842 -468 -774 -518C-706 -567 -739 -532 -726 -530C-713 -528 -710 -540 -683 -505C-656 -469 -588 -338 -536 -280C-483 -222 -371 -129 -313 -98C-255 -67 -175 -75 -130 -61C-86 -47 -19 -9 0 0";
+/** Ruas General Rondon and Coronel Veiga, from the gym towards the centre. */
+export const TO_CENTRO =
+  "M0 0C3 -13 7 -69 24 -94C40 -119 98 -165 118 -176C138 -187 145 -183 164 -170C183 -158 219 -106 250 -88C281 -70 361 -49 384 -44C407 -38 396 -42 412 -49C429 -56 475 -86 500 -94C526 -103 576 -104 591 -107C606 -111 597 -107 605 -117C613 -127 638 -157 644 -176C650 -194 631 -220 644 -246C656 -272 712 -336 731 -359C750 -381 750 -384 776 -405C802 -426 884 -484 912 -507C939 -529 956 -547 970 -562C984 -577 999 -592 1011 -613C1023 -634 1042 -693 1051 -709C1060 -726 1060 -721 1076 -729C1092 -738 1144 -755 1162 -770C1180 -784 1190 -815 1201 -831C1213 -846 1237 -870 1242 -876";
+/** First stretch of Estrada da Independência, south to north. */
+export const INDEPENDENCIA =
+  "M-238 420C-213 357 -84 46 -58 -16";

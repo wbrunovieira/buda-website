@@ -107,7 +107,7 @@ export function Master() {
         <h2
           id="mestre-titulo"
           data-title
-          className="statement not-wide:text-[min(10.2vw,10svh)] absolute top-[calc(var(--logo)+2.25rem)] left-(--gutter) z-10 text-ink wide:top-(--gutter) wide:left-[calc(var(--logo)+var(--gutter)*2)] motion-reduce:static motion-reduce:px-(--gutter) motion-reduce:pt-40 motion-reduce:pb-12"
+          className="statement not-wide:text-[min(10.2vw,10svh)] absolute top-[calc(var(--logo)+2.25rem)] left-(--gutter) z-10 text-ink wide:top-(--gutter) wide:left-[calc(var(--logo)+var(--gutter)*2)] motion-reduce:static motion-reduce:px-(--gutter) motion-reduce:pt-40 motion-reduce:pb-12 motion-reduce:wide:pt-(--gutter) motion-reduce:wide:pl-[calc(var(--logo)+var(--gutter)*2)]"
         >
           <span className="block overflow-hidden pb-[0.2em]">
             <span data-title-line className="block">
