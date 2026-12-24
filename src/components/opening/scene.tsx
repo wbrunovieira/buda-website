@@ -124,8 +124,10 @@ function Belt() {
   ));
 }
 
-function Fighters({ onReady }: { onReady: () => void }) {
-  const source = useLoader(TextureLoader, FIGURE.src);
+type Props = { figure: string; onReady: () => void };
+
+function Fighters({ figure, onReady }: Props) {
+  const source = useLoader(TextureLoader, figure);
   const group = useRef<Group>(null);
   const { fit } = useFit();
   const map = useMemo(() => {
@@ -158,7 +160,7 @@ function Fighters({ onReady }: { onReady: () => void }) {
   );
 }
 
-function World({ onReady }: { onReady: () => void }) {
+function World({ figure, onReady }: Props) {
   const { fit, y } = useFit();
   const tilt = useRef<Group>(null);
   useFrame(({ pointer }, delta) => {
@@ -171,18 +173,16 @@ function World({ onReady }: { onReady: () => void }) {
   return (
     <group ref={tilt} scale={fit} position-y={y}>
       <Belt />
-      <Fighters onReady={onReady} />
+      <Fighters figure={figure} onReady={onReady} />
     </group>
   );
 }
 
 export default function Scene({
   active,
+  figure,
   onReady,
-}: {
-  active: boolean;
-  onReady: () => void;
-}) {
+}: Props & { active: boolean }) {
   return (
     <Canvas
       className="touch-pan-y"
@@ -195,7 +195,7 @@ export default function Scene({
       eventPrefix="client"
       flat
     >
-      <World onReady={onReady} />
+      <World figure={figure} onReady={onReady} />
     </Canvas>
   );
 }

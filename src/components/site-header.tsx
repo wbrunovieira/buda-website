@@ -10,6 +10,16 @@ export function SiteHeader() {
 
   const { contextSafe } = useGSAP(
     () => {
+      // The footer signs off with the name itself.
+      gsap.to(root.current, {
+        autoAlpha: 0,
+        duration: 0.4,
+        scrollTrigger: {
+          trigger: document.getElementById("rodape"),
+          start: "top 45%",
+          toggleActions: "play none none reverse",
+        },
+      });
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         const spin = { duration: 1, ease: "power4.inOut", svgOrigin: "750 640" };
         gsap

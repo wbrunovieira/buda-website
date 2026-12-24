@@ -27,7 +27,8 @@ export const RANKS = [
 
 /** Fighters' photo, in pixels and in world units. */
 export const FIGURE = {
-  src: "/local/hero-graded.webp",
+  base: "/local/hero-graded",
+  widths: [736, 1104, 1472],
   width: 736,
   height: 845,
   worldHeight: 5.2,

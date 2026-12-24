@@ -2,9 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/icons";
+import { Picture } from "@/components/picture";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { HOURS } from "@/lib/place";
 import { Classes } from "./classes";
+import { MasterBelt } from "./master-belt";
 import { FIGURE, opening, RANKS } from "./state";
 
 const Scene = dynamic(() => import("./scene"), { ssr: false });
@@ -15,7 +19,28 @@ export function Opening() {
   const slot = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
+  const photo = useRef<HTMLImageElement>(null);
+  const [figure, setFigure] = useState<string | null>(null);
   const onReady = useCallback(() => setReady(true), []);
+
+  // The photo is painted first. Only then the 3D code is fetched, and it
+  // draws the very file the browser picked for this screen.
+  useEffect(() => {
+    const el = photo.current;
+    if (!el) return;
+    let timer = 0;
+    let gone = false;
+    el.decode()
+      .catch(() => {})
+      .then(() => {
+        if (!gone)
+          timer = window.setTimeout(() => setFigure(el.currentSrc), 150);
+      });
+    return () => {
+      gone = true;
+      clearTimeout(timer);
+    };
+  }, []);
 
   // Tell the scene where the layout leaves room for the flat belt.
   useEffect(() => {
@@ -111,7 +136,6 @@ export function Opening() {
     >
       <div data-stage className="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-auto">
         <div className="relative h-svh overflow-hidden">
-          <h1 className="sr-only">Team Buda Jiu-Jitsu, em Petrópolis</h1>
           <div
             aria-hidden
             data-letters
@@ -127,9 +151,11 @@ export function Opening() {
           />
 
           {/* Paints first and stays if WebGL is unavailable. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={FIGURE.src}
+          <Picture
+            ref={photo}
+            base={FIGURE.base}
+            widths={FIGURE.widths}
+            sizes="(min-aspect-ratio: 6/5) min(72svh, 45vw), min(96vw, 70svh)"
             alt="Mestre Buda em pé, de kimono preto, passando a guarda de um aluno durante um seminário"
             width={FIGURE.width}
             height={FIGURE.height}
@@ -139,7 +165,9 @@ export function Opening() {
           />
 
           <div className="absolute inset-0">
-            <Scene active={active} onReady={onReady} />
+            {figure && (
+              <Scene active={active} figure={figure} onReady={onReady} />
+            )}
           </div>
 
           {/* The four corners share one margin: logo, master, place, action. */}
@@ -147,26 +175,34 @@ export function Opening() {
             data-frame
             className="absolute top-6 right-(--gutter) text-right text-kimono wide:top-(--gutter) short:top-4"
           >
-            <span className="subhead block">Mestre Buda</span>
-            <span className="mt-1.5 block font-medium wide:text-[max(1rem,1.15vw)]">
-              Faixa preta, 6º&nbsp;grau
-            </span>
+            <span className="headline block short:text-xl">Mestre Buda</span>
+            <MasterBelt />
           </p>
 
-          <p
+          <div
             data-frame
-            className="headline absolute bottom-26 left-(--gutter) text-kimono wide:bottom-(--gutter) wide:max-w-[7em] short:text-xl"
+            className="absolute bottom-26 left-(--gutter) text-kimono wide:bottom-(--gutter)"
           >
-            Jiu-jitsu em Petrópolis
-          </p>
+            <h1 className="headline wide:max-w-[7em] short:text-xl">
+              Jiu-jitsu em Petrópolis
+              <span className="sr-only"> com o mestre Buda, Team Buda</span>
+            </h1>
+            <p className="mt-2 flex items-center gap-2 font-medium wide:mt-4 wide:text-[max(1rem,1.15vw)] short:mt-1 short:text-sm">
+              <Icon name="pin" className="size-[1.4em]" />
+              Academia Können
+            </p>
+          </div>
 
           <div
             data-frame
             aria-hidden
             className="absolute bottom-7 left-(--gutter) w-[min(18rem,calc(100vw-var(--cta)-var(--gutter)*2-1.25rem))] text-kimono motion-reduce:hidden wide:right-(--gutter) wide:bottom-[calc(var(--gutter)+5.25rem)] wide:left-auto wide:w-(--cta) short:hidden"
           >
-            <p className="mb-2 leading-none font-semibold wide:text-lg wide:leading-none">
-              Faixa <span ref={rank}>branca</span>
+            <p className="mb-2 flex items-center justify-between leading-none font-semibold wide:text-lg wide:leading-none">
+              <span>
+                Faixa <span ref={rank}>branca</span>
+              </span>
+              <Icon name="scroll" className="scroll-cue size-5 max-[22rem]:hidden" />
             </p>
             <div className="flex gap-1">
               {RANKS.map(({ name, color }, i) => (
@@ -201,16 +237,27 @@ export function Opening() {
           </h2>
           <div ref={slot} className="min-h-0 flex-1 motion-reduce:hidden" />
           <div className="wide:pr-[calc(var(--cta)+var(--gutter))]">
-            <p
+            <div
               data-start
-              className="mb-4 max-w-[34ch] text-lg leading-snug font-medium text-balance wide:mb-6 wide:max-w-none wide:text-[max(1.125rem,1.45vw)] short:hidden tiny:hidden"
+              className="mb-4 leading-snug font-medium wide:mb-6 wide:text-[max(1.125rem,1.45vw)] short:hidden"
             >
-              O Buda amarrou a primeira há 30 anos. Escolha a turma e comece.
-            </p>
+              <p className="text-lg text-balance tiny:hidden wide:text-[1em]">
+                O Buda é faixa preta há 30 anos. Escolha a turma e comece.
+              </p>
+              <p className="mt-2 flex items-center gap-2 tiny:mt-0 [@media(max-height:600px)]:not-wide:hidden">
+                <Icon name="clock" className="size-[1.3em] text-red" />
+                {HOURS}
+              </p>
+            </div>
             <Classes />
           </div>
         </div>
       </div>
+      {/* The menu appears here, at the end of this section's scroll. */}
+      <span
+        id="comece"
+        className="absolute top-[459svh] motion-reduce:top-[100svh]"
+      />
       <WhatsAppLink />
     </section>
   );

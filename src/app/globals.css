@@ -7,7 +7,7 @@
 @custom-variant short (@media (min-aspect-ratio: 6/5) and (max-height: 500px));
 
 /* Small phones held upright. */
-@custom-variant tiny (@media (max-aspect-ratio: 119/100) and (max-height: 660px));
+@custom-variant tiny (@media (max-aspect-ratio: 119/100) and (max-height: 700px));
 
 @theme inline {
   --color-red: #c4161c;
@@ -88,6 +88,63 @@ body {
   letter-spacing: -0.03em;
 }
 
+/* A belt end that comes in from the right edge of the screen. */
+@utility master-belt {
+  --belt: clamp(2.25rem, 3.5vw, 4.5rem);
+  display: flex;
+  width: max-content;
+  height: var(--belt);
+  align-items: center;
+  gap: calc(var(--belt) * 0.32);
+  margin: calc(var(--belt) * 0.3) calc(var(--gutter) * -1) 0 auto;
+  padding: 0 var(--gutter) 0 calc(var(--belt) * 0.34);
+  background: #101012 url("/brand/faixa-reta.webp") 0 32% / auto 204%;
+  box-shadow: 0 0.6rem 1.1rem -0.35rem rgb(0 0 0 / 0.55);
+  font-size: calc(var(--belt) * 0.42);
+  font-weight: 700;
+  line-height: 1;
+
+  @variant short {
+    --belt: 2rem;
+  }
+}
+
+/* Red bar of a black belt, with one white stripe per degree. */
+@utility master-belt-bar {
+  display: flex;
+  height: 100%;
+  gap: calc(var(--belt) * 0.1);
+  padding: 0 calc(var(--belt) * 0.14);
+  background: linear-gradient(rgb(255 255 255 / 0.14), transparent 30% 65%, rgb(0 0 0 / 0.3)), #c4161c;
+
+  & > span {
+    width: calc(var(--belt) * 0.13);
+    background: linear-gradient(#fff, #eeece6 40%, #bdb9ae);
+  }
+}
+
+/* Woven belt of any colour: set --cloth. */
+@utility belt-cloth {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.3), transparent 22% 68%, rgb(0 0 0 / 0.32)),
+    repeating-linear-gradient(transparent 0 9%, rgb(0 0 0 / 0.16) 9% 11.5%),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgb(0 0 0 / 0.07) 5px 6px),
+    var(--cloth);
+}
+
+/* Big name of a class, on its own coloured screen. */
+@utility class-name {
+  font-size: min(15vw, 9svh);
+  font-stretch: 115%;
+  font-weight: 850;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+
+  @media (min-aspect-ratio: 6/5) {
+    font-size: min(6.9vw, 16svh);
+  }
+}
+
 @utility subhead {
   font-size: clamp(1.125rem, 1.7vw, 2rem);
   font-stretch: 112%;
@@ -131,7 +188,7 @@ body {
   aspect-ratio: 5 / 4;
   translate: -50% -50%;
 
-  @media (max-aspect-ratio: 119/100) and (max-height: 660px) {
+  @media (max-aspect-ratio: 119/100) and (max-height: 700px) {
     top: 30svh;
     left: 38%;
     width: 1450px;
@@ -192,6 +249,107 @@ body {
   stroke-linejoin: round;
 }
 
+/* Gallery without the 3D room: one row to swipe through. */
+@utility photo-row {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 2.5rem var(--gutter) 6rem;
+
+  @media (min-aspect-ratio: 6/5) {
+    padding-left: calc(var(--logo) + var(--gutter) * 2);
+  }
+}
+
+@utility caption-in {
+  animation: caption-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+
+/* Round gi patch: cloth, a raised rim and a running stitch. */
+@utility patch {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-kimono) url("/brand/gi-weave.webp") 0 0 / 6rem;
+  box-shadow:
+    inset 0 0 0 2px var(--color-red),
+    0 4px 10px -4px rgb(0 0 0 / 0.55);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border: 1.5px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0.75;
+  }
+}
+
+/* Red bar of a black belt, with its six degrees. */
+@utility belt-bar {
+  background:
+    linear-gradient(90deg, var(--color-kimono) 2px, transparent 2px) 0.25rem 100% / 0.5rem 5px repeat-x,
+    var(--color-red);
+}
+
+@utility scroll-cue {
+  animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes scroll-cue {
+  0%, 100% {
+    translate: 0 -2px;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+
+/* The opening's cloth letters, standing on the bottom edge. */
+@utility footer-name {
+  font-size: 26.2vw;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.6;
+  letter-spacing: -0.03em;
+  text-align: center;
+  white-space: nowrap;
+
+  & > span {
+    display: inline-block;
+    padding: 0.08em 0.05em 0;
+    line-height: 0.66;
+    background: url("/brand/gi-weave.webp") 0 0 / max(11rem, 17vw);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@utility footer-row {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 2px solid rgb(238 236 230 / 0.28);
+  padding-block: 0.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
 @utility statement {
   font-size: min(12.2vw, 7rem, 10.5svh);
   font-stretch: 112%;
@@ -206,5 +364,49 @@ body {
   @media (min-aspect-ratio: 6/5) and (max-height: 500px) {
     font-size: min(6.6vw, 15svh);
     white-space: nowrap;
+  }
+}
+
+/* Black belt pinned to the left edge; each one is a step shorter. */
+@utility team-belt {
+  --belt: clamp(1.9rem, 5.2svh, 2.75rem);
+  position: relative;
+  display: flex;
+  width: calc(97vw - var(--step) * 3.4vw);
+  height: var(--belt);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.7rem 0 var(--gutter);
+  background: #101012 url("/brand/faixa-reta.webp") 0 32% / auto 204%;
+  box-shadow: 0 0.7rem 1.2rem -0.4rem rgb(0 0 0 / 0.6);
+  font-size: calc(var(--belt) * 0.44);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+
+  @media (min-aspect-ratio: 6/5) {
+    --belt: 10.6svh;
+    width: calc(97vw - var(--step) * 4.9vw);
+    gap: clamp(1rem, 2.4vw, 3rem);
+    padding: 0 1.6vw 0 calc(var(--logo) + var(--gutter) * 2);
+    font-size: min(calc(var(--belt) * 0.44), 2.7vw);
+  }
+}
+
+/* Same width on every belt; the stripes start from the tip. */
+@utility team-belt-bar {
+  display: flex;
+  flex-shrink: 0;
+  width: calc(var(--belt) * 1.7);
+  height: 100%;
+  justify-content: flex-end;
+  gap: calc(var(--belt) * 0.1);
+  padding: 0 calc(var(--belt) * 0.14);
+  background: linear-gradient(rgb(255 255 255 / 0.14), transparent 30% 65%, rgb(0 0 0 / 0.3)), #d01c22;
+
+  & > span {
+    width: calc(var(--belt) * 0.14);
+    background: linear-gradient(#fff, #eeece6 40%, #bdb9ae);
   }
 }
