@@ -11,7 +11,7 @@ import { FROM_QUITANDINHA, INDEPENDENCIA, TO_CENTRO } from "./roads";
 const KNOT = { x: -150, y: -90, width: 340, height: 340 };
 
 const BUTTON =
-  "group flex h-13 items-center gap-2.5 rounded-full pr-5 pl-4 font-bold whitespace-nowrap tiny:h-12 tiny:gap-2 tiny:pr-4 tiny:pl-3 tiny:text-[0.9375rem] shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:shadow-[0_16px_34px_-14px_rgb(0_0_0/0.6)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink wide:h-14 wide:text-[max(1rem,1.05vw)] short:h-11 short:text-sm";
+  "group flex h-13 items-center gap-2.5 rounded-full pr-5 pl-4 font-bold whitespace-nowrap tiny:h-12 tiny:gap-2 tiny:pr-4 tiny:pl-3 tiny:text-[0.9375rem] shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:shadow-[0_16px_34px_-14px_rgb(0_0_0/0.6)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink wide:h-14 wide:text-[max(1rem,1.05vw)] short:h-11 short:text-sm mini:gap-1.5 mini:pr-3.5 mini:pl-2.5 mini:text-[0.8rem]";
 const ICON =
   "size-6 shrink-0 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-115 group-hover:-rotate-8 motion-reduce:transition-none";
 
@@ -248,14 +248,14 @@ export function Place() {
           </svg>
         </div>
 
-        <div className="cloth-veil absolute inset-x-0 bottom-0 px-(--gutter) pt-10 pb-6 tiny:pt-8 wide:right-auto wide:w-[56vw] wide:pt-40 wide:pr-0 wide:pb-(--gutter) wide:pl-[calc(var(--logo)+var(--gutter)*2)] short:pt-16 short:pb-4">
+        <div className="cloth-veil absolute inset-x-0 bottom-0 px-(--gutter) pt-10 pb-6 tiny:pt-8 wide:right-auto wide:w-[56vw] wide:pt-40 wide:pr-0 wide:pb-(--gutter) wide:pl-[calc(var(--logo)+var(--gutter)*2)] short:pt-16 short:pb-4 mini:w-[52vw]">
           <h2
             id="onde-titulo"
-            className="chapter wide:text-[min(3.4vw,4.5rem)]"
+            className="chapter wide:text-[min(3.4vw,4.5rem)] mini:text-[1.2rem]"
           >
             Fica na entrada da Independência.
           </h2>
-          <ul className="mt-4 grid gap-2 leading-snug font-medium wide:mt-6 wide:gap-3 wide:text-[max(1.0625rem,1.3vw)] short:mt-2 short:gap-1 short:text-sm">
+          <ul className="mt-4 grid gap-2 leading-snug font-medium wide:mt-6 wide:gap-3 wide:text-[max(1.0625rem,1.3vw)] short:mt-2 short:gap-1 short:text-sm mini:text-xs">
             <li className="flex gap-3">
               <Icon name="pin" className="size-[1.4em] text-red" />
               <address className="not-italic">
@@ -273,7 +273,7 @@ export function Place() {
               Estacionamento com manobrista
             </li>
           </ul>
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3 tiny:mt-4 tiny:gap-x-2 short:mt-3">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3 tiny:mt-4 tiny:gap-x-2 short:mt-3 mini:flex-nowrap mini:gap-x-2 mini:text-sm mini:whitespace-nowrap">
             <a
               href={WAZE}
               target="_blank"
@@ -299,7 +299,7 @@ export function Place() {
               href={whatsapp("Oi, Buda! Quais são os horários das turmas?")}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-14 max-w-[calc(100%-11rem)] items-center leading-tight font-bold underline decoration-2 underline-offset-4 transition-colors duration-500 hover:text-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink wide:ml-0 wide:h-9 wide:max-w-none wide:px-0 wide:text-[max(1rem,1.05vw)] short:ml-0 short:text-sm"
+              className="flex mini:hidden h-14 max-w-[calc(100%-11rem)] items-center leading-tight font-bold underline decoration-2 underline-offset-4 transition-colors duration-500 hover:text-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink wide:ml-0 wide:h-9 wide:max-w-none wide:px-0 wide:text-[max(1rem,1.05vw)] short:ml-0 short:text-sm"
             >
               Perguntar horários
             </a>

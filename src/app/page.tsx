@@ -8,6 +8,7 @@ import { SectionNav } from "@/components/section-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { Story } from "@/components/story/story";
 import { Team } from "@/components/team/team";
 import { Turmas } from "@/components/turmas/turmas";
 
@@ -21,6 +22,7 @@ export default function Home() {
       <main>
         <Opening />
         <Master />
+        <Story />
         <Turmas />
         <Graduation />
         <Gallery />

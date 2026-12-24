@@ -153,14 +153,14 @@ export function Gallery() {
           href={INSTAGRAM}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-(--gutter) right-(--gutter) hidden h-14 items-center gap-2.5 rounded-full border-2 border-kimono/35 px-5 font-bold transition-colors duration-300 hover:border-kimono hover:bg-kimono hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-kimono wide:flex short:h-10 short:text-sm"
+          className="absolute top-(--gutter) right-(--gutter) hidden h-14 items-center gap-2.5 rounded-full border-2 border-kimono/35 px-5 font-bold transition-colors duration-300 hover:border-kimono hover:bg-kimono hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-kimono wide:flex short:h-10 short:text-sm mini:hidden"
         >
           <Icon name="instagram" />
           Ver no Instagram
         </a>
 
         <div
-          className={`pointer-events-none absolute inset-x-0 top-[calc(58svh+min(23.5svh,54vw))] tiny:-mt-6 flex items-center justify-center gap-3 px-(--gutter) motion-reduce:hidden wide:top-auto wide:bottom-[3.5svh] wide:gap-4 short:bottom-2 ${flat ? "hidden" : ""}`}
+          className={`pointer-events-none absolute inset-x-0 top-[calc(58svh+min(23.5svh,54vw))] tiny:-mt-6 flex items-center justify-center gap-3 px-(--gutter) motion-reduce:hidden wide:top-auto wide:bottom-[3.5svh] wide:gap-4 snug:pr-[calc(var(--cta)+var(--gutter)*2)] snug:pl-[calc(var(--logo)+var(--gutter)*2)] short:bottom-2 mini:gap-2 ${flat ? "hidden" : ""}`}
         >
           <button
             type="button"
@@ -172,7 +172,7 @@ export function Gallery() {
           </button>
           <p
             aria-hidden
-            className="flex min-h-12 min-w-0 flex-1 items-center justify-center text-center wide:w-[min(26rem,28vw)] wide:flex-none"
+            className="flex min-h-12 min-w-0 flex-1 items-center justify-center text-center wide:w-[min(26rem,28vw)] wide:flex-none snug:min-w-0 snug:flex-1"
           >
             <span key={front} className="caption-in">
               <span className="subhead block">{now.caption}</span>

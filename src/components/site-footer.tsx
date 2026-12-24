@@ -90,7 +90,7 @@ export function SiteFooter() {
                 Können, Estrada da Independência, 27
               </address>
             </Row>
-            <li className="flex border-t-2 border-kimono/28">
+            <li className="flex flex-wrap gap-x-4 border-t-2 border-kimono/28">
               <a
                 href={WAZE}
                 target="_blank"

@@ -84,7 +84,7 @@ export function Team() {
       aria-labelledby="equipe-titulo"
       className="relative h-[230svh] bg-red text-kimono motion-reduce:h-auto"
     >
-      <div className="sticky top-0 flex h-svh bg-red flex-col overflow-hidden pt-[calc(var(--logo)+2rem)] tiny:pt-[calc(var(--logo)+1.5rem)] pb-24 motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-svh wide:pt-(--gutter) wide:pb-(--gutter) short:pt-4 short:pb-3">
+      <div className="sticky top-0 flex h-svh bg-red flex-col overflow-hidden pt-[calc(var(--logo)+2rem)] tiny:pt-[calc(var(--logo)+1.5rem)] pb-24 motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-svh wide:pt-(--gutter) wide:pb-(--gutter) snug:pb-24 short:pt-4 short:pb-3">
         <div
           aria-hidden
           className="absolute inset-0 bg-[url(/brand/gi-weave.webp)] bg-size-[12rem] opacity-55 mix-blend-multiply"
@@ -115,7 +115,7 @@ export function Team() {
                   </h3>
                   <p
                     data-info
-                    className="ml-auto hidden text-right text-[max(0.95rem,1.1vw)] leading-tight font-medium wide:block short:text-xs"
+                    className={`ml-auto hidden text-right text-[max(0.95rem,1.1vw)] leading-tight font-medium whitespace-nowrap wide:block snug:text-[0.75rem] short:text-xs mini:text-[0.68rem] ${example ? "mini:w-0 mini:overflow-hidden" : ""}`}
                   >
                     <span className="block font-bold">
                       {role}, {degree}º&nbsp;grau
@@ -152,7 +152,7 @@ export function Team() {
 
 function Example() {
   return (
-    <span className="shrink-0 rounded-full bg-kimono px-2 py-1 text-[0.7rem] leading-none font-bold tracking-normal text-ink wide:text-sm short:text-[0.65rem]">
+    <span className="shrink-0 rounded-full bg-kimono px-2 py-1 text-[0.7rem] leading-none font-bold tracking-normal text-ink wide:text-sm snug:text-xs short:text-[0.65rem]">
       Exemplo
     </span>
   );

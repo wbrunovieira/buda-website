@@ -6,7 +6,7 @@
  */
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import { promisify } from "node:util";
 import sharp from "sharp";
 
@@ -22,6 +22,13 @@ const RESPONSIVE = {
   "buda-connecticut": [800, 1600],
   "turma-infantil": [700, 1400],
   "turma-feminina": [750, 1500],
+  // Medals cut out of their photos.
+  ...Object.fromEntries(
+    [1994, 1995, 1996, 2004, 2013].map((year) => [
+      `medalhas/m${year}`,
+      [280, 560],
+    ]),
+  ),
   // The frames of the graduation, named q01 to q11.
   ...Object.fromEntries(
     Array.from({ length: 11 }, (_, i) => [
@@ -29,6 +36,16 @@ const RESPONSIVE = {
       [1200, 1920],
     ]),
   ),
+};
+
+/** Upright crops for the menu: source, and what to keep in the middle (0 to 1). */
+const MENU = {
+  mestre: ["buda-petropolis", 0.5],
+  turmas: ["turma-infantil", 0.45],
+  graduacao: ["graduacao/q08", 0.5],
+  galeria: ["galeria/podio", 0.5],
+  equipe: ["galeria/pretas", 0.5],
+  chegar: ["galeria/guarda", 0.5],
 };
 
 async function image(source, target, width, options) {
@@ -49,6 +66,27 @@ for (const [name, widths] of Object.entries(RESPONSIVE))
         `${ROOT}${name}-${width}.${type}`,
         width,
       );
+
+await mkdir(`${ROOT}menu`, { recursive: true });
+for (const [name, [source, middle]] of Object.entries(MENU)) {
+  const base = `${ROOT}menu/${name}`;
+  if (!missing(`${base}.webp`)) continue;
+  const photo = sharp(`${ROOT}${source}.webp`);
+  const { width, height } = await photo.metadata();
+  const crop = Math.min(width, Math.round(height * 0.8));
+  await photo
+    .extract({
+      left: Math.round((width - crop) * middle),
+      top: 0,
+      width: crop,
+      height: Math.min(height, Math.round(crop * 1.25)),
+    })
+    .webp({ quality: 90 })
+    .toFile(`${base}.webp`);
+  for (const size of [160, 560, 1000])
+    for (const type of ["avif", "webp"])
+      await image(`${base}.webp`, `${base}-${size}.${type}`, size);
+}
 
 for (const folder of ["galeria", "videos"]) {
   const files = await readdir(ROOT + folder);

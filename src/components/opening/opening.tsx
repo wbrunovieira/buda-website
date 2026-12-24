@@ -15,6 +15,7 @@ const Scene = dynamic(() => import("./scene"), { ssr: false });
 
 export function Opening() {
   const root = useRef<HTMLElement>(null);
+  const name = useRef<HTMLSpanElement>(null);
   const rank = useRef<HTMLSpanElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -73,6 +74,18 @@ export function Opening() {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         Object.assign(opening, { reveal: 1, rank: 0, flat: 0, exit: 0, sway: 0 });
+      });
+
+      // On phones the menu button takes this corner after the first screen.
+      mm.add("(max-aspect-ratio: 119/100)", () => {
+        gsap.to(name.current, {
+          autoAlpha: 0,
+          duration: 0.3,
+          scrollTrigger: {
+            start: () => innerHeight * 0.45,
+            toggleActions: "play none none reverse",
+          },
+        });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -175,8 +188,10 @@ export function Opening() {
             data-frame
             className="absolute top-6 right-(--gutter) text-right text-kimono wide:top-(--gutter) short:top-4"
           >
-            <span className="headline block short:text-xl">Mestre Buda</span>
-            <MasterBelt />
+            <span ref={name} className="block">
+              <span className="headline block short:text-xl">Mestre Buda</span>
+              <MasterBelt />
+            </span>
           </p>
 
           <div

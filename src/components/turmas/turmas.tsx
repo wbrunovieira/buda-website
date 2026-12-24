@@ -246,7 +246,7 @@ export function Turmas() {
                       href={whatsapp(message)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-4 inline-flex h-12 items-center gap-2.5 rounded-full bg-ink pr-6 pl-4 font-bold text-kimono transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-current wide:mt-[2.8svh] wide:h-14 wide:text-lg short:mt-2.5 short:h-10 short:text-base"
+                      className="group mt-4 inline-flex h-12 items-center gap-2.5 rounded-full bg-ink pr-6 pl-4 font-bold whitespace-nowrap text-kimono transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-current wide:mt-[2.8svh] wide:h-14 wide:text-lg short:mt-2.5 short:h-10 short:text-base mini:gap-2 mini:pr-4 mini:pl-3 mini:text-[0.8rem]"
                     >
                       <WhatsAppIcon className="size-6 text-[#25d366] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-12 motion-reduce:transition-none" />
                       Perguntar os horários
