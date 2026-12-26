@@ -17,7 +17,7 @@ import { Picture } from "@/components/picture";
 import { TeamBudaLogo } from "@/components/team-buda-logo";
 import { gsap } from "@/lib/gsap";
 import { GOOGLE_MAPS, HOURS, INSTAGRAM, WAZE } from "@/lib/place";
-import { jumpTo } from "@/lib/scroll";
+import { focusOn, glideTo } from "@/lib/scroll";
 import { whatsapp } from "@/lib/whatsapp";
 import { STOPS } from "./stops";
 
@@ -61,6 +61,7 @@ export function Menu({
   const [picked, setPicked] = useState(0);
   const motion = useRef<gsap.core.Timeline>(null);
   const depth = useRef(1);
+  const chosen = useRef<HTMLElement>(null);
 
   // Everything here runs from an event, so the targets are looked up then.
   const all = (selector: string) =>
@@ -158,16 +159,16 @@ export function Menu({
 
   useImperativeHandle(ref, () => ({ open }));
 
-  // The page moves while it is covered; the belts then uncover the section.
+  // The belts uncover the page while it is still sliding to the section.
   const go = (event: MouseEvent, href: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     const target = document.getElementById(href.slice(1));
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();
-    history.pushState(null, "", href);
-    jumpTo(target);
+    chosen.current = target;
     close();
+    glideTo(target, { covered: true });
   };
 
   return (
@@ -182,6 +183,8 @@ export function Menu({
       onClose={() => {
         motion.current?.kill();
         document.documentElement.style.removeProperty("overflow");
+        if (chosen.current) focusOn(chosen.current);
+        chosen.current = null;
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent text-kimono backdrop:bg-transparent"
     >
