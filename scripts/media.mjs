@@ -22,6 +22,8 @@ const RESPONSIVE = {
   "buda-connecticut": [800, 1600],
   "turma-infantil": [700, 1400],
   "turma-feminina": [750, 1500],
+  // A newspaper clipping, as large as the scan the master sent.
+  "imprensa/bi-mundial": [488],
   // Medals cut out of their photos.
   ...Object.fromEntries(
     [1994, 1995, 1996, 2004, 2013].map((year) => [

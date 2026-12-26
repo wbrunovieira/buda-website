@@ -6,6 +6,7 @@ import { Picture } from "@/components/picture";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useNear } from "@/lib/media";
 import { BLACK, BROWN } from "./milestones";
+import { Press } from "./press";
 
 const START = [
   { name: "Branca", cloth: "#f8f7f2" },
@@ -199,6 +200,7 @@ export function Story() {
           </ol>
         </div>
       ))}
+      <Press />
     </section>
   );
 }
